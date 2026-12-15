@@ -87,7 +87,7 @@ h2{font-size:17px;font-weight:600;margin:18px 0 0;padding-top:14px;border-top:1p
   <h2>Main result</h2>
   <div class="tw"><table class="main">
     <tr><th>27 triplets, mean of 3 seeds</th><th>A + C only</th><th>with generated B</th><th>difference [95 %]</th></tr>
-    <tr><td>Whole 3D model: F-score against the true surface<small>A, B and C counted in the same way</small></td><td>43.5 %</td><td>44.6 %</td><td>+1.1 [−1.4, +3.6]</td></tr>
+    <tr><td>Whole 3D model: F-score against the true surface<small>precision and recall of the points of A, B, C against the true surface, within 5 % of the scene depth, after a similarity alignment to the truth</small></td><td>43.5 %</td><td>44.6 %</td><td>+1.1 [−1.4, +3.6]</td></tr>
     <tr><td>Area only B sees: share of the true surface covered</td><td>24.4 %</td><td>41.9 %</td><td class="win">+17.5 [+13.3, +21.9]</td></tr>
     <tr><td>Middle frame B: share of its points on the true surface</td><td>–</td><td>43.2 %</td><td>[34.4, 52.1]</td></tr>
     <tr><td>Camera C within 15° of the truth</td><td>62 %</td><td>57 %</td><td></td></tr>
@@ -335,7 +335,7 @@ function seg(id, key) {
   });
 }
 const sel = document.getElementById("trip");
-// list sorted by the whole-model score with the generated B (F-score, A, B and C counted in the same way), best first; colour = that score
+// list sorted by the whole-model score with the generated B (F-score of the points of A, B, C), best first; colour = that score
 const score = t => t.m.R_I.f_seen;
 INDEX.sort((a, b) => score(b) - score(a));
 const hue = v => Math.round(130 * Math.max(0, Math.min(1, v / 0.8)));   // 0 % red ... 80 % and above green
