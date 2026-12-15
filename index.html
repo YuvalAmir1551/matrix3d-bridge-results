@@ -246,6 +246,8 @@ function viewFromA() {
   const T = d.sets.truth.pos; let z = 0, n = 0;
   for (let i = 2; i < T.length; i += 30) { z += T[i]; n++; }
   const depth = Math.abs(z / n) || 1;
+  // drop the leftover motion of the last drag: without damping, update() clears the pending rotation and pan
+  ctl.enableDamping = false; ctl.update(); ctl.enableDamping = true;
   ctl.target.set(0, 0, -depth); cam.position.set(0, 0.25 * depth, 0.6 * depth); cam.up.set(0, 1, 0); ctl.update();
 }
 const ROWS = [
