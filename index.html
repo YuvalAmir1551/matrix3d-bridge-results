@@ -339,6 +339,8 @@ const sel = document.getElementById("trip");
 const score = t => t.m.R_I.f_seen;
 INDEX.sort((a, b) => score(b) - score(a));
 const hue = v => Math.round(130 * Math.max(0, Math.min(1, v / 0.8)));   // 0 % red ... 80 % and above green
+// the two groups are divided by hand: the score threshold, and one triplet moved to the second group (Yuval, 2026-12-15)
+const LOW = ["ai_007_001_cam_01_0023_0028_0032"];
 const GOOD = 56, pc = t => Math.round(100 * score(t)), chips = [document.getElementById("chips1"), document.getElementById("chips2")], all = [];
 INDEX.forEach((t, i) => {
   sel.add(new Option(`${i + 1}.  ${(100 * score(t)).toFixed(0)} %  ·  ${t.id}`));
@@ -346,7 +348,7 @@ INDEX.forEach((t, i) => {
   b.textContent = (100 * score(t)).toFixed(0); b.title = `${i + 1}. ${t.id}`;
   b.style.background = `hsl(${hue(score(t))} 62% 58%)`;
   b.addEventListener("click", () => { sel.selectedIndex = i; mark(); load(); });
-  chips[pc(t) >= GOOD ? 0 : 1].appendChild(b); all.push(b);
+  chips[pc(t) >= GOOD && !LOW.includes(t.id) ? 0 : 1].appendChild(b); all.push(b);
 });
 document.getElementById("n1").textContent = `(${chips[0].children.length} of ${INDEX.length})`;
 document.getElementById("n2").textContent = `(${chips[1].children.length} of ${INDEX.length})`;
