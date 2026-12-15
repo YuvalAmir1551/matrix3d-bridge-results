@@ -148,8 +148,7 @@ h2{font-size:17px;font-weight:600;margin:18px 0 0;padding-top:14px;border-top:1p
   <div class="tw"><table id="met"></table></div>
   <p class="cap" id="flag"></p>
   <h3>Loss terms of this triplet</h3>
-  <div class="tw"><table id="lt"></table></div>
-  <p class="cap" id="lt2"></p>
+  <div class="tw"><table id="lt" style="max-width:420px"></table></div>
   <h3>Cameras from above</h3>
   <div class="maps" id="maps"></div>
   <p class="cap">Top view in metres, true camera A at the origin. Grey dashed: true cameras (B: the midpoint of the true A and C). Coloured: estimated.</p>
@@ -258,13 +257,10 @@ const ROWS = [
 function fmt(v, kind) { return v == null ? "–" : kind === "pct" ? (100 * v).toFixed(1) + " %" : kind === "deg" ? v.toFixed(1) + "°" : v.toFixed(3); }
 function lossTable(meta) {
   const l = meta.lt, t = document.getElementById("lt"); if (!l) { t.innerHTML = ""; return; }
-  const one = v => `<td>${v[0].toFixed(2)} m</td><td>${(100 * v[1]).toFixed(0)} %</td>`;
-  t.innerHTML = `<tr><th>Pose error, all 6 degrees of freedom in one number</th><th>mean shift of the seen points</th><th>share of depth</th></tr>` +
-    `<tr><td>Camera B against the truth</td>${one(l.B)}</tr><tr><td>Camera C against the truth</td>${one(l.C)}</tr>` +
-    `<tr><td>Camera C against the truth, A + C only</td>${one(l.DC)}</tr>` +
-    `<tr><td>Camera B against the requested midpoint</td>${one(l.rB)}</tr><tr><td>Camera C against the direct estimate</td>${one(l.rC)}</tr>`;
-  document.getElementById("lt2").textContent = `RGB of the generated B against the true B: ${l.rgb[0].toFixed(1)} dB (one flat colour: ${l.rgb[1].toFixed(1)} dB). ` +
-    (l.dep ? `Depth of B: relative error ${(100 * l.dep[0]).toFixed(1)} %, ${(100 * l.dep[1]).toFixed(1)} % of pixels within a factor of 1.25. ` : "") + `Seed 0, camera A on the true A.`;
+  t.innerHTML = `<tr><td>RGB of B against the true B</td><td>${l.rgb[0].toFixed(1)} dB</td></tr>` +
+    `<tr><td>Depth of B, relative error</td><td>${l.dep ? (100 * l.dep[0]).toFixed(0) + " %" : "–"}</td></tr>` +
+    `<tr><td>Pose error of camera B</td><td>${l.B[0].toFixed(2)} m</td></tr>` +
+    `<tr><td>Pose error of camera C</td><td>${l.C[0].toFixed(2)} m</td></tr>`;
 }
 function metrics(meta) {
   lossTable(meta);
